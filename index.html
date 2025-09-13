@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weddinbox - אירועי יוקרה</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: #121212;
+            color: #E0E0E0;
+            scroll-behavior: smooth;
+        }
+        .font-serif {
+            font-family: 'Frank Ruhl Libre', serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .page-header-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.pexels.com/photos/3171837/pexels-photo-3171837.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+        }
+        .nav-link {
+             transition: color 0.3s ease;
+        }
+        .page-section {
+            display: none; /* Hide all pages by default */
+        }
+        .page-section.active {
+            display: block; /* Show active page */
+        }
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        /* Simple fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .active {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header id="main-nav" class="sticky-nav">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" onclick="showPage('home')" class="text-2xl font-serif font-bold text-white">Weddinbox</a>
+                <nav class="hidden md:flex items-center" id="desktop-nav">
+                    <a href="#" onclick="showPage('about')" class="nav-link text-white hover:text-amber-300 transition-colors px-4 py-2">אודות</a>
+                    <a href="#" onclick="showPage('packages')" class="nav-link text-white hover:text-amber-300 transition-colors px-4 py-2">חבילות</a>
+                    <a href="#" onclick="showPage('gallery')" class="nav-link text-white hover:text-amber-300 transition-colors px-4 py-2">גלריה</a>
+                    <a href="#" onclick="showPage('process')" class="nav-link text-white hover:text-amber-300 transition-colors px-4 py-2">התהליך</a>
+                    <a href="#" onclick="showPage('testimonials')" class="nav-link text-white hover:text-amber-300 transition-colors px-4 py-2">ממליצים</a>
+                </nav>
+                <a href="#" onclick="showPage('contact')" class="hidden md:inline-block bg-amber-400 text-black font-bold py-2 px-6 rounded-full hover:bg-amber-300 transition-all duration-300">
+                    תיאום פגישה
+                </a>
+                <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#" onclick="showPage('about'); closeMenu();" class="block py-2 px-4 text-sm text-white hover:bg-gray-700">אודות</a>
+            <a href="#" onclick="showPage('packages'); closeMenu();" class="block py-2 px-4 text-sm text-white hover:bg-gray-700">חבילות</a>
+            <a href="#" onclick="showPage('gallery'); closeMenu();" class="block py-2 px-4 text-sm text-white hover:bg-gray-700">גלריה</a>
+            <a href="#" onclick="showPage('process'); closeMenu();" class="block py-2 px-4 text-sm text-white hover:bg-gray-700">התהליך</a>
+            <a href="#" onclick="showPage('testimonials'); closeMenu();" class="block py-2 px-4 text-sm text-white hover:bg-gray-700">ממליצים</a>
+            <a href="#" onclick="showPage('contact'); closeMenu();" class="block py-2 px-4 text-sm text-white bg-amber-500 hover:bg-amber-400">תיאום פגישה</a>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Home Page -->
+        <section id="page-home" class="page-section">
+            <div class="hero-bg h-screen flex items-center justify-center text-center text-white">
+                <div class="px-4">
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold leading-tight mb-4">החלום שלכם. כל השאר עלינו.</h1>
+                    <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-8">
+                        תופרים לכם את האירוע המושלם
+                    </p>
+                    <a href="#" onclick="showPage('contact')" class="bg-amber-400 text-black font-bold py-4 px-10 text-lg rounded-full hover:bg-amber-300 transition-all duration-300">
+                        בואו נתחיל לתכנן
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="page-about" class="page-section hidden">
+            <div class="page-header-bg py-40 text-center text-white">
+                <h1 class="text-5xl md:text-7xl font-serif">אודות Weddinbox</h1>
+                <p class="text-xl mt-4">הסיפור מאחורי ההפקה המושלמת</p>
+            </div>
+            <div class="py-20 md:py-32 container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+                    <div class="md:w-1/2">
+                        <img src="https://images.pexels.com/photos/3014856/pexels-photo-3014856.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Elegant wedding planning" class="rounded-lg shadow-2xl w-full">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-4xl md:text-5xl font-serif mb-6 text-white">הפילוסופיה שלנו</h2>
+                        <p class="text-lg mb-4 text-gray-300">
+                            Weddinbox נולדה מתוך תשוקה ליצור חוויות בלתי נשכחות. אנחנו מאמינים שחתונה היא לא רק אירוע, אלא ציון דרך משמעותי, ביטוי לסיפור האהבה הייחודי של כל זוג.
+                        </p>
+                        <p class="text-lg mb-4 text-gray-300">
+                            התפקיד שלנו הוא להקשיב לסיפור שלכם, לזקק את החלומות שלכם, ולהפוך אותם למציאות עוצרת נשימה. אנו מביאים שקט נפשי, יצירתיות ודיוק חסר פשרות. אתם מביאים את האהבה.
+                        </p>
+                        <p class="text-lg text-gray-300 font-semibold">
+                            אנחנו לא רק מפיקים אירועים, אנחנו אורזים חלומות בקופסה אחת מושלמת.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Page -->
+        <section id="page-packages" class="page-section hidden">
+            <div class="page-header-bg py-40 text-center text-white">
+                <h1 class="text-5xl md:text-7xl font-serif">חבילות השירות</h1>
+                <p class="text-xl mt-4">כל חלום ארוז בקופסה</p>
+            </div>
+            <div class="py-20 md:py-32 container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Package 1 -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center border border-gray-700">
+                        <h3 class="text-3xl font-serif font-bold text-amber-300 mb-4">The Classic Box</h3>
+                        <p class="text-gray-400 mb-6">הבסיס המושלם לאירוע אלגנטי ובלתי נשכח.</p>
+                        <ul class="text-left space-y-3 text-gray-300">
+                            <li>✓ אולם / גן אירועים</li>
+                            <li>✓ קייטרינג שף</li>
+                            <li>✓ צלם סטילס</li>
+                            <li>✓ DJ ומוזיקה</li>
+                        </ul>
+                    </div>
+                    <!-- Package 2 -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center border border-gray-700">
+                        <h3 class="text-3xl font-serif font-bold text-amber-300 mb-4">The Premium Box</h3>
+                        <p class="text-gray-400 mb-6">משדרגים את החוויה עם כל מה שצריך לאירוע "וואו".</p>
+                        <ul class="text-left space-y-3 text-gray-300">
+                            <li>✓ כל חבילת הקלאסיק</li>
+                            <li>✓ עיצוב קונספט מלא</li>
+                            <li>✓ צלם וידאו</li>
+                            <li>✓ בר קוקטיילים יוקרתי</li>
+                        </ul>
+                    </div>
+                    <!-- Package 3 -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center border-2 border-amber-400 scale-105">
+                        <h3 class="text-3xl font-serif font-bold text-amber-300 mb-4">The Luxury Box</h3>
+                        <p class="text-gray-400 mb-6">אירוע של פעם בחיים, עם הפקה מלאה וחוויה טוטאלית.</p>
+                        <ul class="text-left space-y-3 text-gray-300">
+                           <li>✓ כל חבילת הפרימיום</li>
+                            <li>✓ אטרקציות ייחודיות</li>
+                            <li>✓ ניהול והפקה בשטח</li>
+                            <li>✓ חוויות נלוות</li>
+                        </ul>
+                    </div>
+                    <!-- Package 4 -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center border border-gray-700">
+                        <h3 class="text-3xl font-serif font-bold text-amber-300 mb-4">The No-Limits Box</h3>
+                        <p class="text-gray-400 mb-6">הגבול הוא הדמיון שלכם. כל פנטזיה הופכת למציאות.</p>
+                        <ul class="text-left space-y-3 text-gray-300">
+                            <li>✓ כל חבילת היוקרה</li>
+                            <li>✓ מסוק / יאכטה</li>
+                            <li>✓ אירוע בחו"ל</li>
+                            <li>✓ הגשמת כל חלום</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Page -->
+        <section id="page-gallery" class="page-section hidden">
+            <div class="page-header-bg py-40 text-center text-white">
+                <h1 class="text-5xl md:text-7xl font-serif">גלריה</h1>
+                <p class="text-xl mt-4">הצצה לחלומות שהגשמנו</p>
+            </div>
+            <div class="py-20 md:py-32 container mx-auto px-6">
+                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div class="grid gap-4">
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/1387174/pexels-photo-1387174.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                    </div>
+                    <div class="grid gap-4">
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/948185/pexels-photo-948185.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/1730877/pexels-photo-1730877.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/265856/pexels-photo-265856.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                    </div>
+                     <div class="grid gap-4">
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/1128783/pexels-photo-1128783.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/2050994/pexels-photo-2050994.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                    </div>
+                     <div class="grid gap-4">
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/1806346/pexels-photo-1806346.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/256196/pexels-photo-256196.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                        <div><img class="h-auto max-w-full rounded-lg" src="https://images.pexels.com/photos/931162/pexels-photo-931162.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt=""></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Page -->
+        <section id="page-process" class="page-section hidden">
+             <div class="page-header-bg py-40 text-center text-white">
+                <h1 class="text-5xl md:text-7xl font-serif">התהליך שלנו</h1>
+                <p class="text-xl mt-4">ארבעה שלבים פשוטים לחתונה המושלמת</p>
+            </div>
+            <div class="py-20 md:py-32 container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-amber-400 text-black rounded-full w-20 h-20 flex items-center justify-center text-3xl font-serif font-bold mb-4">1</div>
+                        <h3 class="text-2xl font-serif text-white mb-2">שיחת השראה</h3>
+                        <p class="text-gray-400">פגישה אישית בה נצלול לחזון שלכם, נבין את הסגנון ונכיר את הסיפור שלכם.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-amber-400 text-black rounded-full w-20 h-20 flex items-center justify-center text-3xl font-serif font-bold mb-4">2</div>
+                        <h3 class="text-2xl font-serif text-white mb-2">תפירת הקונספט</h3>
+                        <p class="text-gray-400">צוות הקריאייטיב שלנו יתרגם את החלומות לתוכנית הפקה מפורטת ומותאמת אישית.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-amber-400 text-black rounded-full w-20 h-20 flex items-center justify-center text-3xl font-serif font-bold mb-4">3</div>
+                        <h3 class="text-2xl font-serif text-white mb-2">בחירת הנבחרת</h3>
+                        <p class="text-gray-400">אנו בוחרים יחד את נבחרת הספקים המושלמת לאירוע שלכם מתוך מאגר אנשי המקצוע הטובים ביותר.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-amber-400 text-black rounded-full w-20 h-20 flex items-center justify-center text-3xl font-serif font-bold mb-4">4</div>
+                        <h3 class="text-2xl font-serif text-white mb-2">הגשמה וליווי</h3>
+                        <p class="text-gray-400">אנחנו מנהלים הכל מקצה לקצה ומלווים אתכם ביום האירוע. אתם פשוט נהנים מהרגע.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Page -->
+        <section id="page-testimonials" class="page-section hidden">
+            <div class="page-header-bg py-40 text-center text-white">
+                <h1 class="text-5xl md:text-7xl font-serif">ממליצים</h1>
+                <p class="text-xl mt-4">הזוגות שלנו מספרים</p>
+            </div>
+            <div class="py-20 md:py-32 container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-700">
+                        <p class="text-gray-300 mb-6 italic">"לא יכולנו לחלום על צוות טוב יותר. הפכתם את כל התהליך לרגוע ומהנה, והאירוע היה מעבר לכל דמיון. תודה על הכל!"</p>
+                        <p class="text-amber-300 font-bold font-serif">- יעל ודני כהן</p>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-700">
+                        <p class="text-gray-300 mb-6 italic">"הגענו ל-Weddinbox עמוסים ולחוצים, ויצאנו עם חתונה מושלמת ושקט נפשי. המקצועיות, היצירתיות והאכפתיות ניכרו בכל פרט."</p>
+                        <p class="text-amber-300 font-bold font-serif">- שירי ואיתי לוי</p>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-700">
+                        <p class="text-gray-300 mb-6 italic">"אם אתם רוצים אירוע שלא יישכח, זה המקום. הצוות ירד לפרטים הכי קטנים והביא לנו רעיונות שלא חשבנו עליהם בכלל. מדהים!"</p>
+                        <p class="text-amber-300 font-bold font-serif">- נועה ואלון גל</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="page-contact" class="page-section hidden">
+            <div class="page-header-bg py-40 text-center text-white">
+                <h1 class="text-5xl md:text-7xl font-serif">תיאום פגישה</h1>
+                <p class="text-xl mt-4">בואו נתחיל להפוך את החלום שלכם למציאות</p>
+            </div>
+            <div class="py-20 md:py-32 container mx-auto px-6">
+                <div class="max-w-3xl mx-auto bg-gray-800 p-8 md:p-12 rounded-lg shadow-2xl border border-gray-700">
+                     <form id="contact-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-gray-300 mb-2">שמות מלאים</label>
+                                <input type="text" id="name" name="name" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-300 mb-2">אימייל</label>
+                                <input type="email" id="email" name="email" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="guests" class="block text-gray-300 mb-2">כמות אורחים (משוער)</label>
+                                <input type="number" id="guests" name="guests" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+                            </div>
+                             <div>
+                                <label for="budget" class="block text-gray-300 mb-2">תקציב משוער (בש"ח)</label>
+                                <select id="budget" name="budget" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+                                    <option value="" disabled selected>נא לבחור טווח</option>
+                                    <option value="150k-250k">150,000 - 250,000</option>
+                                    <option value="250k-400k">250,000 - 400,000</option>
+                                    <option value="400k-600k">400,000 - 600,000</option>
+                                    <option value="600k+">600,000+</option>
+                                    <option value="nolimits">ללא הגבלה</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-300 mb-2">ספרו לנו על חתונת החלומות שלכם</label>
+                            <textarea id="message" name="message" rows="5" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="bg-amber-400 text-black font-bold py-3 px-10 text-lg rounded-full hover:bg-amber-300 transition-all duration-300">
+                                שלח ונתאם פגישה
+                            </button>
+                        </div>
+                    </form>
+                    <div id="form-success" class="hidden text-center bg-green-900 border border-green-700 text-green-200 px-4 py-3 rounded-lg relative mt-6">
+                        <strong class="font-bold">תודה!</strong>
+                        <span class="block sm:inline">הפנייה התקבלה. ניצור קשר בהקדם.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black py-8">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; 2025 Weddinbox. כל הזכויות שמורות.</p>
+            <p class="text-sm mt-2">תופרים חלומות, יוצרים חוויות.</p>
+        </div>
+    </footer>
+
+    <script>
+        const pages = document.querySelectorAll('.page-section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mainContent = document.getElementById('main-content');
+
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.add('hidden');
+                page.classList.remove('active');
+            });
+
+            // Show the selected page
+            const activePage = document.getElementById(`page-${pageId}`);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+                // Use a timeout to apply active class after element is displayed
+                // This ensures the animation runs every time
+                setTimeout(() => {
+                    activePage.classList.add('active');
+                }, 10); 
+            }
+            
+            // Scroll to top of the content area
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Close mobile menu if open
+            closeMenu();
+        }
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMenu() {
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // Handle contact form submission
+        const contactForm = document.getElementById('contact-form');
+        const formSuccessMessage = document.getElementById('form-success');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // In a real application, you would send this data to a server.
+            // For this demo, we'll just show a success message.
+            contactForm.classList.add('hidden');
+            formSuccessMessage.classList.remove('hidden');
+        });
+
+        // Show home page by default
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+
+</body>
+</html>
+
